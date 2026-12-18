@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Minha Rotina">
+<title>Minha Rotina</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #f2f4f8; color: #1c1e21; padding: env(safe-area-inset-top) 16px 40px; }
+  h1 { font-size: 26px; margin: 20px 0 4px; }
+  .data { color: #6b7280; margin-bottom: 16px; text-transform: capitalize; }
+  .bloco { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .bloco h2 { font-size: 18px; margin: 0 0 10px; }
+  .tarefa { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eef0f3; }
+  .tarefa input { width: 22px; height: 22px; }
+  .tarefa span { flex: 1; font-size: 16px; }
+  .tarefa.feita span { text-decoration: line-through; color: #9ca3af; }
+  .tarefa button { border: none; background: none; color: #ef4444; font-size: 20px; }
+  form { display: flex; gap: 8px; margin-top: 10px; }
+  form input { flex: 1; padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 16px; }
+  form button { padding: 10px 14px; border: none; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; }
+  .resumo { text-align: center; color: #374151; font-size: 15px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Minha Rotina</h1>
+<div class="data" id="data"></div>
+<div id="blocos"></div>
+<div class="resumo" id="resumo"></div>
+
+<script>
+const PERIODOS = [
+  { id: 'manha', nome: '☀️ Manhã' },
+  { id: 'tarde', nome: '🌤️ Tarde' },
+  { id: 'noite', nome: '🌙 Noite' }
+];
+const hoje = new Date().toISOString().slice(0, 10);
+const CHAVE = 'rotina-' + hoje;
+let tarefas = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+
+document.getElementById('data').textContent =
+  new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+function salvar() { localStorage.setItem(CHAVE, JSON.stringify(tarefas)); }
+
+function desenhar() {
+  const area = document.getElementById('blocos');
+  area.innerHTML = '';
+  PERIODOS.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'bloco';
+    div.innerHTML = '<h2>' + p.nome + '</h2>';
+    tarefas.filter(t => t.periodo === p.id).forEach(t => {
+      const linha = document.createElement('div');
+      linha.className = 'tarefa' + (t.feita ? ' feita' : '');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = t.feita;
+      cb.onchange = () => { t.feita = cb.checked; salvar(); desenhar(); };
+      const txt = document.createElement('span');
+      txt.textContent = t.texto;
+      const del = document.createElement('button');
+      del.textContent = '×';
+      del.onclick = () => { tarefas = tarefas.filter(x => x !== t); salvar(); desenhar(); };
+      linha.append(cb, txt, del);
+      div.appendChild(linha);
+    });
+    const form = document.createElement('form');
+    const campo = document.createElement('input');
+    campo.placeholder = 'Nova tarefa';
+    const botao = document.createElement('button');
+    botao.textContent = '+';
+    form.append(campo, botao);
+    form.onsubmit = e => {
+      e.preventDefault();
+      const texto = campo.value.trim();
+      if (!texto) return;
+      tarefas.push({ texto, periodo: p.id, feita: false });
+      salvar(); desenhar();
+    };
+    div.appendChild(form);
+    area.appendChild(div);
+  });
+  const feitas = tarefas.filter(t => t.feita).length;
+  document.getElementById('resumo').textContent =
+    tarefas.length ? feitas + ' de ' + tarefas.length + ' tarefas feitas hoje' : 'Adicione sua primeira tarefa do dia';
+}
+desenhar();
+</script>
+</body>
+</html>
