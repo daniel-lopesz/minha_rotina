@@ -10,36 +10,41 @@
 <title>Minha Rotina</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    font-family: -apple-system, system-ui, sans-serif;
-    background: radial-gradient(circle at top, #14213d 0%, #0b1220 55%);
-    background-attachment: fixed;
-    color: #e5ecff;
-    min-height: 100vh;
-    padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 40px);
-  }
-  header { margin: 18px 0 18px; }
-  h1 { font-size: 30px; margin: 0; letter-spacing: -0.5px; }
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: radial-gradient(circle at top, #14213d 0%, #0b1220 55%); background-attachment: fixed; color: #e5ecff; min-height: 100vh; padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 90px); }
+  header { margin: 14px 0 14px; }
+  h1 { font-size: 28px; margin: 0; letter-spacing: -0.5px; }
   h1 span { color: #4da3ff; }
   .data { color: #8aa0c8; margin-top: 4px; text-transform: capitalize; font-size: 15px; }
-  .progresso { margin: 18px 0 22px; }
-  .barra { height: 10px; background: #1b2a4a; border-radius: 999px; overflow: hidden; }
-  .barra div { height: 100%; width: 0; background: linear-gradient(90deg, #2563eb, #4da3ff); border-radius: 999px; transition: width .4s ease; }
-  .resumo { margin-top: 8px; color: #8aa0c8; font-size: 14px; }
-  .bloco { background: rgba(23, 36, 66, 0.85); border: 1px solid #22345f; border-radius: 20px; padding: 16px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-  .bloco h2 { font-size: 18px; margin: 0 0 8px; color: #cfe0ff; }
-  .tarefa { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #22345f; }
-  .tarefa input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; border: 2px solid #4da3ff; border-radius: 50%; margin: 0; flex-shrink: 0; }
-  .tarefa input:checked { background: #4da3ff; box-shadow: inset 0 0 0 4px #172442; }
-  .tarefa span { flex: 1; font-size: 16px; line-height: 1.3; }
-  .tarefa.feita span { text-decoration: line-through; color: #6b7fa8; }
-  .tarefa button { border: none; background: none; color: #ff6b81; font-size: 22px; padding: 4px 8px; }
-  form { display: flex; gap: 8px; margin-top: 12px; }
-  form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid #2b4170; border-radius: 12px; background: #0f1a33; color: #e5ecff; font-size: 16px; }
-  form input::placeholder { color: #5f7399; }
-  form button { padding: 12px 18px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 18px; font-weight: 600; }
-  form button:active { background: #1d4ed8; }
+  .aba { display: none; }
+  .aba.ativa { display: block; }
+  .card { background: rgba(23,36,66,.85); border: 1px solid #22345f; border-radius: 20px; padding: 16px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .card h2 { font-size: 18px; margin: 0 0 10px; color: #cfe0ff; }
+  .card h3 { font-size: 15px; margin: 14px 0 6px; color: #9db8ea; }
+  .barra { height: 10px; background: #1b2a4a; border-radius: 999px; overflow: hidden; margin: 12px 0 6px; }
+  .barra div { height: 100%; width: 0; background: linear-gradient(90deg,#2563eb,#4da3ff); border-radius: 999px; transition: width .4s; }
+  .suave { color: #8aa0c8; font-size: 14px; }
+  .linha { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid #22345f; }
+  .linha:first-of-type { border-top: none; }
+  .linha input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; border: 2px solid #4da3ff; border-radius: 50%; margin: 0; flex-shrink: 0; }
+  .linha input[type=checkbox]:checked { background: #4da3ff; box-shadow: inset 0 0 0 4px #172442; }
+  .linha .txt { flex: 1; font-size: 16px; line-height: 1.3; }
+  .linha.feita .txt { text-decoration: line-through; color: #6b7fa8; }
+  .linha .sub { display: block; font-size: 13px; color: #8aa0c8; }
+  .x { border: none; background: none; color: #ff6b81; font-size: 22px; padding: 4px 8px; }
+  form { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  input[type=text], input[type=date], input[type=number], select, textarea { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid #2b4170; border-radius: 12px; background: #0f1a33; color: #e5ecff; font-size: 16px; font-family: inherit; }
+  textarea { width: 100%; min-height: 160px; resize: vertical; }
+  button.btn { padding: 12px 18px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 16px; font-weight: 600; }
+  button.btn:active { background: #1d4ed8; }
+  button.btn.sec { background: #22345f; }
+  .cron { font-size: 52px; font-weight: 700; text-align: center; letter-spacing: 2px; margin: 8px 0 14px; color: #4da3ff; font-variant-numeric: tabular-nums; }
+  .botoes { display: flex; gap: 8px; justify-content: center; }
+  .chip { display: inline-block; background: #1b2a4a; color: #9db8ea; border-radius: 999px; padding: 3px 10px; font-size: 12px; margin-right: 6px; }
+  .fogo { color: #ffb84d; font-weight: 600; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: rgba(11,18,32,.96); border-top: 1px solid #22345f; padding: 8px 4px calc(env(safe-area-inset-bottom) + 8px); backdrop-filter: blur(10px); }
+  nav button { flex: 1; border: none; background: none; color: #6b7fa8; font-size: 11px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  nav button .ic { font-size: 20px; }
+  nav button.ativa { color: #4da3ff; }
 </style>
 </head>
 <body>
@@ -48,72 +53,182 @@
   <div class="data" id="data"></div>
 </header>
 
-<div class="progresso">
-  <div class="barra"><div id="preenchimento"></div></div>
-  <div class="resumo" id="resumo"></div>
-</div>
+<section class="aba ativa" id="aba-hoje"></section>
+<section class="aba" id="aba-estudos"></section>
+<section class="aba" id="aba-academia"></section>
+<section class="aba" id="aba-habitos"></section>
+<section class="aba" id="aba-notas"></section>
 
-<div id="blocos"></div>
+<nav id="nav">
+  <button class="ativa" data-aba="hoje"><span class="ic">🏠</span>Hoje</button>
+  <button data-aba="estudos"><span class="ic">📚</span>Estudos</button>
+  <button data-aba="academia"><span class="ic">🏋️</span>Academia</button>
+  <button data-aba="habitos"><span class="ic">🔥</span>Hábitos</button>
+  <button data-aba="notas"><span class="ic">📝</span>Notas</button>
+</nav>
 
 <script>
-const PERIODOS = [
-  { id: 'manha', nome: '☀️ Manhã' },
-  { id: 'tarde', nome: '🌤️ Tarde' },
-  { id: 'noite', nome: '🌙 Noite' }
-];
-const hoje = new Date().toISOString().slice(0, 10);
-const CHAVE = 'rotina-' + hoje;
-let tarefas = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+const ymd = d => { const z = new Date(d.getTime() - d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+const hoje = ymd(new Date());
+const ler = (k, padrao) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : padrao; } catch (e) { return padrao; } };
+const gravar = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-document.getElementById('data').textContent =
-  new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+$('data').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 
-function salvar() { localStorage.setItem(CHAVE, JSON.stringify(tarefas)); }
+// ---------- navegação ----------
+document.querySelectorAll('#nav button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#nav button').forEach(x => x.classList.remove('ativa'));
+    document.querySelectorAll('.aba').forEach(x => x.classList.remove('ativa'));
+    b.classList.add('ativa');
+    $('aba-' + b.dataset.aba).classList.add('ativa');
+  };
+});
 
-function desenhar() {
-  const area = document.getElementById('blocos');
-  area.innerHTML = '';
+// ---------- HOJE ----------
+const PERIODOS = [ {id:'manha', nome:'☀️ Manhã'}, {id:'tarde', nome:'🌤️ Tarde'}, {id:'noite', nome:'🌙 Noite'} ];
+let tarefasHoje = ler('hoje-' + hoje, []);
+function desenharHoje() {
+  const feitas = tarefasHoje.filter(t => t.feita).length, total = tarefasHoje.length;
+  let h = '<div class="card"><h2>Progresso do dia</h2><div class="barra"><div style="width:' + (total ? feitas/total*100 : 0) + '%"></div></div><div class="suave">' + (total ? feitas + ' de ' + total + ' tarefas feitas' : 'Adicione sua primeira tarefa do dia') + '</div></div>';
   PERIODOS.forEach(p => {
-    const div = document.createElement('div');
-    div.className = 'bloco';
-    div.innerHTML = '<h2>' + p.nome + '</h2>';
-    tarefas.filter(t => t.periodo === p.id).forEach(t => {
-      const linha = document.createElement('div');
-      linha.className = 'tarefa' + (t.feita ? ' feita' : '');
-      const cb = document.createElement('input');
-      cb.type = 'checkbox'; cb.checked = t.feita;
-      cb.onchange = () => { t.feita = cb.checked; salvar(); desenhar(); };
-      const txt = document.createElement('span');
-      txt.textContent = t.texto;
-      const del = document.createElement('button');
-      del.textContent = '×';
-      del.onclick = () => { tarefas = tarefas.filter(x => x !== t); salvar(); desenhar(); };
-      linha.append(cb, txt, del);
-      div.appendChild(linha);
+    h += '<div class="card"><h2>' + p.nome + '</h2>';
+    tarefasHoje.forEach((t, i) => {
+      if (t.periodo !== p.id) return;
+      h += '<div class="linha ' + (t.feita ? 'feita' : '') + '"><input type="checkbox" ' + (t.feita ? 'checked' : '') + ' data-hoje-feita="' + i + '"><span class="txt">' + esc(t.texto) + '</span><button class="x" data-hoje-del="' + i + '">×</button></div>';
     });
-    const form = document.createElement('form');
-    const campo = document.createElement('input');
-    campo.placeholder = 'Nova tarefa';
-    const botao = document.createElement('button');
-    botao.textContent = '+';
-    form.append(campo, botao);
-    form.onsubmit = e => {
-      e.preventDefault();
-      const texto = campo.value.trim();
-      if (!texto) return;
-      tarefas.push({ texto, periodo: p.id, feita: false });
-      salvar(); desenhar();
-    };
-    div.appendChild(form);
-    area.appendChild(div);
+    h += '<form data-hoje-form="' + p.id + '"><input type="text" placeholder="Nova tarefa"><button class="btn">+</button></form></div>';
   });
-  const feitas = tarefas.filter(t => t.feita).length;
-  const total = tarefas.length;
-  document.getElementById('preenchimento').style.width = total ? (feitas / total * 100) + '%' : '0%';
-  document.getElementById('resumo').textContent =
-    total ? feitas + ' de ' + total + ' tarefas feitas hoje' : 'Adicione sua primeira tarefa do dia';
+  $('aba-hoje').innerHTML = h;
 }
-desenhar();
+
+// ---------- ESTUDOS ----------
+let estudos = ler('estudos', { materias: [], tarefas: [] });
+function desenharEstudos() {
+  let h = '<div class="card"><h2>⏱️ Foco</h2><div class="cron" id="cron">25:00</div><div class="botoes"><button class="btn" id="cron-ini">Iniciar</button><button class="btn sec" id="cron-reset">Zerar</button></div><div class="suave" style="text-align:center;margin-top:8px">Sessões de foco hoje: <b id="cron-qtd">' + ler('foco-' + hoje, 0) + '</b></div></div>';
+  h += '<div class="card"><h2>Matérias</h2>';
+  estudos.materias.forEach((m, i) => { h += '<div class="linha"><span class="txt">' + esc(m) + '</span><button class="x" data-est-delmat="' + i + '">×</button></div>'; });
+  h += '<form data-est-formmat><input type="text" placeholder="Nova matéria"><button class="btn">+</button></form></div>';
+  h += '<div class="card"><h2>Tarefas de estudo</h2>';
+  const ord = estudos.tarefas.map((t,i) => ({t,i})).sort((a,b) => (a.t.feita - b.t.feita) || String(a.t.data||'9999').localeCompare(String(b.t.data||'9999')));
+  ord.forEach(({t,i}) => {
+    const atras = !t.feita && t.data && t.data < hoje;
+    h += '<div class="linha ' + (t.feita ? 'feita' : '') + '"><input type="checkbox" ' + (t.feita ? 'checked' : '') + ' data-est-feita="' + i + '"><span class="txt">' + esc(t.texto) + '<span class="sub">' + (t.materia ? '<span class="chip">' + esc(t.materia) + '</span>' : '') + (t.data ? (atras ? '⚠️ atrasada, ' : 'entrega ') + t.data.split('-').reverse().join('/') : '') + '</span></span><button class="x" data-est-del="' + i + '">×</button></div>';
+  });
+  h += '<form data-est-formtar><input type="text" placeholder="Nova tarefa de estudo" style="flex-basis:100%"><select>';
+  h += '<option value="">Sem matéria</option>' + estudos.materias.map(m => '<option>' + esc(m) + '</option>').join('');
+  h += '</select><input type="date"><button class="btn">+</button></form></div>';
+  $('aba-estudos').innerHTML = h;
+  ligarCron();
+}
+
+// cronômetro de foco
+let cronTempo = 25*60, cronId = null;
+function mostrarCron() { const el = $('cron'); if (el) el.textContent = String(Math.floor(cronTempo/60)).padStart(2,'0') + ':' + String(cronTempo%60).padStart(2,'0'); }
+function ligarCron() {
+  mostrarCron();
+  const ini = $('cron-ini');
+  if (cronId) ini.textContent = 'Pausar';
+  ini.onclick = () => {
+    if (cronId) { clearInterval(cronId); cronId = null; ini.textContent = 'Continuar'; return; }
+    ini.textContent = 'Pausar';
+    cronId = setInterval(() => {
+      cronTempo--; mostrarCron();
+      if (cronTempo <= 0) {
+        clearInterval(cronId); cronId = null; cronTempo = 25*60;
+        gravar('foco-' + hoje, ler('foco-' + hoje, 0) + 1);
+        if (navigator.vibrate) navigator.vibrate([300,100,300]);
+        alert('Sessão de foco concluída! Hora de uma pausa.');
+        desenharEstudos();
+      }
+    }, 1000);
+  };
+  $('cron-reset').onclick = () => { clearInterval(cronId); cronId = null; cronTempo = 25*60; desenharEstudos(); };
+}
+
+// ---------- ACADEMIA ----------
+let treinos = ler('treinos', []);
+let cargas = ler('cargas', []);
+function desenharAcademia() {
+  let h = '<div class="card"><h2>Meus treinos</h2>';
+  treinos.forEach((t, i) => {
+    h += '<h3>' + esc(t.nome) + ' <button class="x" data-ac-deltreino="' + i + '">×</button></h3>';
+    t.exercicios.forEach((e, j) => { h += '<div class="linha"><span class="txt">' + esc(e) + '</span><button class="x" data-ac-delex="' + i + ',' + j + '">×</button></div>'; });
+    h += '<form data-ac-formex="' + i + '"><input type="text" placeholder="Novo exercício"><button class="btn">+</button></form>';
+  });
+  h += '<form data-ac-formtreino><input type="text" placeholder="Novo treino (ex.: Treino A, peito)"><button class="btn">+</button></form></div>';
+  h += '<div class="card"><h2>Registro de carga</h2><form data-ac-formcarga><input type="text" placeholder="Exercício" style="flex-basis:100%"><input type="number" step="0.5" placeholder="Carga (kg)"><input type="number" placeholder="Reps"><button class="btn">+</button></form>';
+  cargas.slice().reverse().slice(0, 30).forEach(c => {
+    const idx = cargas.indexOf(c);
+    h += '<div class="linha"><span class="txt">' + esc(c.exercicio) + '<span class="sub">' + c.data.split('-').reverse().join('/') + ', ' + esc(c.kg) + ' kg x ' + esc(c.reps) + '</span></span><button class="x" data-ac-delcarga="' + idx + '">×</button></div>';
+  });
+  h += '</div>';
+  $('aba-academia').innerHTML = h;
+}
+
+// ---------- HÁBITOS ----------
+let habitos = ler('habitos', []);
+function sequencia(h) {
+  let n = 0; const d = new Date();
+  if (!h.dias.includes(ymd(d))) d.setDate(d.getDate() - 1);
+  while (h.dias.includes(ymd(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function desenharHabitos() {
+  let h = '<div class="card"><h2>Hábitos de hoje</h2>';
+  if (!habitos.length) h += '<div class="suave">Crie seu primeiro hábito, tipo beber água ou ler 10 páginas.</div>';
+  habitos.forEach((x, i) => {
+    const feito = x.dias.includes(hoje), s = sequencia(x);
+    h += '<div class="linha ' + (feito ? 'feita' : '') + '"><input type="checkbox" ' + (feito ? 'checked' : '') + ' data-hab-feito="' + i + '"><span class="txt">' + esc(x.nome) + '<span class="sub"><span class="fogo">🔥 ' + s + (s === 1 ? ' dia seguido' : ' dias seguidos') + '</span></span></span><button class="x" data-hab-del="' + i + '">×</button></div>';
+  });
+  h += '<form data-hab-form><input type="text" placeholder="Novo hábito"><button class="btn">+</button></form></div>';
+  $('aba-habitos').innerHTML = h;
+}
+
+// ---------- NOTAS ----------
+function desenharNotas() {
+  $('aba-notas').innerHTML = '<div class="card"><h2>Notas</h2><textarea id="notas-txt" placeholder="Escreva aqui o que quiser guardar: ideias, links, medidas, lembretes..."></textarea><div class="suave" style="margin-top:8px">Salva sozinho enquanto você escreve.</div></div>';
+  $('notas-txt').value = ler('notas', '');
+  $('notas-txt').oninput = e => gravar('notas', e.target.value);
+}
+
+// ---------- eventos ----------
+document.addEventListener('change', e => {
+  const d = e.target.dataset;
+  if (d.hojeFeita !== undefined) { tarefasHoje[d.hojeFeita].feita = e.target.checked; gravar('hoje-' + hoje, tarefasHoje); desenharHoje(); }
+  if (d.estFeita !== undefined) { estudos.tarefas[d.estFeita].feita = e.target.checked; gravar('estudos', estudos); desenharEstudos(); }
+  if (d.habFeito !== undefined) {
+    const x = habitos[d.habFeito];
+    if (e.target.checked) { if (!x.dias.includes(hoje)) x.dias.push(hoje); } else x.dias = x.dias.filter(v => v !== hoje);
+    gravar('habitos', habitos); desenharHabitos();
+  }
+});
+document.addEventListener('click', e => {
+  const d = e.target.dataset;
+  if (d.hojeDel !== undefined) { tarefasHoje.splice(d.hojeDel, 1); gravar('hoje-' + hoje, tarefasHoje); desenharHoje(); }
+  if (d.estDelmat !== undefined) { estudos.materias.splice(d.estDelmat, 1); gravar('estudos', estudos); desenharEstudos(); }
+  if (d.estDel !== undefined) { estudos.tarefas.splice(d.estDel, 1); gravar('estudos', estudos); desenharEstudos(); }
+  if (d.acDeltreino !== undefined) { treinos.splice(d.acDeltreino, 1); gravar('treinos', treinos); desenharAcademia(); }
+  if (d.acDelex !== undefined) { const [i, j] = d.acDelex.split(',').map(Number); treinos[i].exercicios.splice(j, 1); gravar('treinos', treinos); desenharAcademia(); }
+  if (d.acDelcarga !== undefined) { cargas.splice(d.acDelcarga, 1); gravar('cargas', cargas); desenharAcademia(); }
+  if (d.habDel !== undefined) { habitos.splice(d.habDel, 1); gravar('habitos', habitos); desenharHabitos(); }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, d = f.dataset, campos = f.querySelectorAll('input, select');
+  const v0 = campos[0].value.trim();
+  if (d.hojeForm !== undefined && v0) { tarefasHoje.push({ texto: v0, periodo: d.hojeForm, feita: false }); gravar('hoje-' + hoje, tarefasHoje); desenharHoje(); }
+  if (d.estFormmat !== undefined && v0) { estudos.materias.push(v0); gravar('estudos', estudos); desenharEstudos(); }
+  if (d.estFormtar !== undefined && v0) { estudos.tarefas.push({ texto: v0, materia: campos[1].value, data: campos[2].value, feita: false }); gravar('estudos', estudos); desenharEstudos(); }
+  if (d.acFormtreino !== undefined && v0) { treinos.push({ nome: v0, exercicios: [] }); gravar('treinos', treinos); desenharAcademia(); }
+  if (d.acFormex !== undefined && v0) { treinos[d.acFormex].exercicios.push(v0); gravar('treinos', treinos); desenharAcademia(); }
+  if (d.acFormcarga !== undefined && v0) { cargas.push({ data: hoje, exercicio: v0, kg: campos[1].value || '0', reps: campos[2].value || '0' }); gravar('cargas', cargas); desenharAcademia(); }
+  if (d.habForm !== undefined && v0) { habitos.push({ nome: v0, dias: [] }); gravar('habitos', habitos); desenharHabitos(); }
+});
+
+desenharHoje(); desenharEstudos(); desenharAcademia(); desenharHabitos(); desenharNotas();
 </script>
 </body>
 </html>
