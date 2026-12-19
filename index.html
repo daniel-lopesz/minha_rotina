@@ -4,31 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Minha Rotina">
+<meta name="theme-color" content="#0b1220">
 <title>Minha Rotina</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #f2f4f8; color: #1c1e21; padding: env(safe-area-inset-top) 16px 40px; }
-  h1 { font-size: 26px; margin: 20px 0 4px; }
-  .data { color: #6b7280; margin-bottom: 16px; text-transform: capitalize; }
-  .bloco { background: #fff; border-radius: 16px; padding: 14px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  .bloco h2 { font-size: 18px; margin: 0 0 10px; }
-  .tarefa { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #eef0f3; }
-  .tarefa input { width: 22px; height: 22px; }
-  .tarefa span { flex: 1; font-size: 16px; }
-  .tarefa.feita span { text-decoration: line-through; color: #9ca3af; }
-  .tarefa button { border: none; background: none; color: #ef4444; font-size: 20px; }
-  form { display: flex; gap: 8px; margin-top: 10px; }
-  form input { flex: 1; padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 16px; }
-  form button { padding: 10px 14px; border: none; border-radius: 10px; background: #2563eb; color: #fff; font-size: 16px; }
-  .resumo { text-align: center; color: #374151; font-size: 15px; margin-top: 8px; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, system-ui, sans-serif;
+    background: radial-gradient(circle at top, #14213d 0%, #0b1220 55%);
+    background-attachment: fixed;
+    color: #e5ecff;
+    min-height: 100vh;
+    padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 40px);
+  }
+  header { margin: 18px 0 18px; }
+  h1 { font-size: 30px; margin: 0; letter-spacing: -0.5px; }
+  h1 span { color: #4da3ff; }
+  .data { color: #8aa0c8; margin-top: 4px; text-transform: capitalize; font-size: 15px; }
+  .progresso { margin: 18px 0 22px; }
+  .barra { height: 10px; background: #1b2a4a; border-radius: 999px; overflow: hidden; }
+  .barra div { height: 100%; width: 0; background: linear-gradient(90deg, #2563eb, #4da3ff); border-radius: 999px; transition: width .4s ease; }
+  .resumo { margin-top: 8px; color: #8aa0c8; font-size: 14px; }
+  .bloco { background: rgba(23, 36, 66, 0.85); border: 1px solid #22345f; border-radius: 20px; padding: 16px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .bloco h2 { font-size: 18px; margin: 0 0 8px; color: #cfe0ff; }
+  .tarefa { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #22345f; }
+  .tarefa input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; border: 2px solid #4da3ff; border-radius: 50%; margin: 0; flex-shrink: 0; }
+  .tarefa input:checked { background: #4da3ff; box-shadow: inset 0 0 0 4px #172442; }
+  .tarefa span { flex: 1; font-size: 16px; line-height: 1.3; }
+  .tarefa.feita span { text-decoration: line-through; color: #6b7fa8; }
+  .tarefa button { border: none; background: none; color: #ff6b81; font-size: 22px; padding: 4px 8px; }
+  form { display: flex; gap: 8px; margin-top: 12px; }
+  form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid #2b4170; border-radius: 12px; background: #0f1a33; color: #e5ecff; font-size: 16px; }
+  form input::placeholder { color: #5f7399; }
+  form button { padding: 12px 18px; border: none; border-radius: 12px; background: #2563eb; color: #fff; font-size: 18px; font-weight: 600; }
+  form button:active { background: #1d4ed8; }
 </style>
 </head>
 <body>
-<h1>Minha Rotina</h1>
-<div class="data" id="data"></div>
+<header>
+  <h1>Minha <span>Rotina</span></h1>
+  <div class="data" id="data"></div>
+</header>
+
+<div class="progresso">
+  <div class="barra"><div id="preenchimento"></div></div>
+  <div class="resumo" id="resumo"></div>
+</div>
+
 <div id="blocos"></div>
-<div class="resumo" id="resumo"></div>
 
 <script>
 const PERIODOS = [
@@ -83,8 +108,10 @@ function desenhar() {
     area.appendChild(div);
   });
   const feitas = tarefas.filter(t => t.feita).length;
+  const total = tarefas.length;
+  document.getElementById('preenchimento').style.width = total ? (feitas / total * 100) + '%' : '0%';
   document.getElementById('resumo').textContent =
-    tarefas.length ? feitas + ' de ' + tarefas.length + ' tarefas feitas hoje' : 'Adicione sua primeira tarefa do dia';
+    total ? feitas + ' de ' + total + ' tarefas feitas hoje' : 'Adicione sua primeira tarefa do dia';
 }
 desenhar();
 </script>
